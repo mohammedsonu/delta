@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delta Research Works - Elevated Excellence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* =========================================================================
+           GLOBAL VARIABLES & RESET
+           ========================================================================= */
+        :root {
+            --bg-color: #000000;
+            --text-primary: #ffffff;
+            --text-secondary: #86868b;
+            --border-color: rgba(255, 255, 255, 0.15);
+            --border-focus: #555555;
+            --transition-smooth: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Outfit', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+            /* Initially hidden for loading screen */
+            overflow-y: hidden;
+            font-weight: 300;
+        }
+
+        /* =========================================================================
+           GLOBAL NAVBAR
+           ========================================================================= */
+        .global-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 5vw;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 9999;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 100%);
+            backdrop-filter: blur(2px);
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: opacity 1s ease, transform 1s ease;
+            pointer-events: none;
+            /* Ignore clicks until fully loaded */
+        }
+
+        .global-navbar.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .nav-brand {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-brand svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .nav-brand path {
+            fill: none;
+            stroke: #ffffff;
+            stroke-width: 8;
+            stroke-linejoin: miter;
+            stroke-miterlimit: 10;
+        }
+
+        .nav-cta {
+            font-size: 1.5rem;
+            font-weight: 600;
+            border-bottom: 2px solid var(--text-primary);
+            padding-bottom: 4px;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .nav-cta:hover {
+            opacity: 0.7;
+            border-color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* =========================================================================
+           HERO SECTION (Includes Loading)
+           ========================================================================= */
+        .hero-section {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .scroll-track {
+            height: 300vh;
+            position: relative;
+        }
+
+        .brand-container {
+            position: sticky;
+            top: 0;
+            display: flex;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        /* Left Pane */
+        .logo-wrapper {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: width 1.2s cubic-bezier(0.65, 0, 0.35, 1);
+            position: relative;
+        }
+
+        .loader-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .svg-wrap {
+            position: relative;
+            width: 350px;
+            height: 350px;
+            will-change: transform;
+        }
+
+        .svg-wrap svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .triangle-path {
+            fill: none;
+            stroke: #ffffff;
+            stroke-width: 7;
+            stroke-linejoin: miter;
+            stroke-miterlimit: 10;
+        }
+
+        /* Loading UI Elements */
+        .corner {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-color: rgba(240, 237, 230, 0.4);
+            border-style: solid;
+            transition: opacity 0.5s ease;
+        }
+
+        .corner.tl {
+            top: -16px;
+            left: -16px;
+            border-width: 1px 0 0 1px;
+        }
+
+        .corner.tr {
+            top: -16px;
+            right: -16px;
+            border-width: 1px 1px 0 0;
+        }
+
+        .corner.bl {
+            bottom: -16px;
+            left: -16px;
+            border-width: 0 0 1px 1px;
+        }
+
+        .corner.br {
+            bottom: -16px;
+            right: -16px;
+            border-width: 0 1px 1px 0;
+        }
+
+        .percentage {
+            margin-top: 25px;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: #ffffff;
+            font-variant-numeric: tabular-nums;
+            transition: opacity 0.5s ease;
+        }
+
+        .status-line {
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            color: rgba(240, 237, 230, 0.5);
+            text-transform: uppercase;
+            margin-top: 10px;
+            transition: opacity 0.5s ease;
+        }
+
+        .hide {
+            opacity: 0 !important;
+            pointer-events: none;
+        }
+
+        /* Right Pane */
+        .text-wrapper {
+            width: 0vw;
+            height: 100vh;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            overflow: hidden;
+            transition: width 1.2s cubic-bezier(0.65, 0, 0.35, 1);
+            position: relative;
+        }
+
+        /* Unified Typography (Hero) */
+        .unified-title {
+            display: flex;
+            flex-direction: column;
+            white-space: nowrap;
+            align-items: center;
+            will-change: transform, clip-path;
+        }
+
+        .unified-title .delta {
+            font-size: 6rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            line-height: 1.1;
+        }
+
+        .unified-title .research {
+            font-size: 2rem;
+            font-weight: 500;
+            letter-spacing: 0.25em;
+            margin-top: 5px;
+        }
+
+        .right-title-wrapper {
+            position: absolute;
+            clip-path: inset(0 100% 0 0);
+            transform: translateX(-40px);
+            transition: clip-path 1s cubic-bezier(0.25, 1, 0.5, 1), transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+            transition-delay: 0.6s;
+            padding-left: 40px;
+        }
+
+        .left-title-wrapper {
+            position: absolute;
+            bottom: 25%;
+            clip-path: inset(0 0 100% 0);
+            transform: translateY(120px);
+        }
+
+        /* Hero Scroll Reveal Content */
+        .scroll-content {
+            padding-left: 40px;
+            max-width: 550px;
+            clip-path: inset(0 0 100% 0);
+            transform: translateY(60px);
+            will-change: transform, clip-path;
+            pointer-events: none;
+        }
+
+        .scroll-content h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin: 0 0 20px 0;
+            letter-spacing: -0.02em;
+        }
+
+        .scroll-content h1 em {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-weight: 600;
+            color: #dcdcdc;
+        }
+
+        .subheading {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.7);
+            margin: 0 0 30px 0;
+            font-weight: 300;
+        }
+
+        .carousel-container {
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            color: #ffffff;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .carousel-window {
+            height: 2em;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .carousel-track_hero {
+            display: flex;
+            flex-direction: column;
+            animation: scrollWords 10s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+        }
+
+        .carousel-track_hero span {
+            height: 2em;
+            line-height: 1.2em;
+            display: block;
+        }
+
+        @keyframes scrollWords {
+
+            0%,
+            26.66% {
+                transform: translateY(0%);
+            }
+
+            33.33%,
+            60% {
+                transform: translateY(-25%);
+            }
+
+            66.66%,
+            93.33% {
+                transform: translateY(-50%);
+            }
+
+            100% {
+                transform: translateY(-75%);
+            }
+        }
+
+        .brand-container.loaded .logo-wrapper {
+            width: 50vw;
+        }
+
+        .brand-container.loaded .text-wrapper {
+            width: 50vw;
+        }
+
+        .brand-container.loaded .right-title-wrapper {
+            clip-path: inset(0 0% 0 0);
+            transform: translateX(0);
+        }
+
+        /* =========================================================================
+           SERVICES SECTION (Sticky Stacking Cards)
+           ========================================================================= */
+        .services-section {
+            padding: 10vh 5vw;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            background-color: var(--bg-color);
+            z-index: 2;
+        }
+
+        .section-header {
+            margin-bottom: 8vh;
+            text-align: center;
+        }
+
+        .massive-heading {
+            font-size: clamp(3rem, 6vw, 6.5rem);
+            font-weight: 700;
+            line-height: 0.95;
+            letter-spacing: -0.04em;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .sub-heading {
+            font-size: clamp(1.1rem, 2vw, 1.3rem);
+            font-weight: 300;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* The container for stacking cards */
+        #cards-container {
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+            /* Initial gap, scrolling will compress them */
+            padding-bottom: 10vh;
+            /* space at bottom */
+        }
+
+        /* Each individual Service Card */
+        .service-stack-card {
+            position: sticky;
+            top: 15vh;
+            /* How far from the top they stop */
+            background-color: #0a0a0a;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.8);
+            transform-origin: top center;
+            /* Will be animated via JS */
+        }
+
+        /* Alternating subtle background glows for distinction */
+        .service-stack-card:nth-child(1) {
+            top: 15vh;
+            background: linear-gradient(135deg, #0a0a0a 0%, #111 100%);
+            z-index: 1;
+        }
+
+        .service-stack-card:nth-child(2) {
+            top: 18vh;
+            background: linear-gradient(135deg, #111 0%, #0a0a0a 100%);
+            z-index: 2;
+        }
+
+        .service-stack-card:nth-child(3) {
+            top: 21vh;
+            background: linear-gradient(135deg, #0a0a0a 0%, #151515 100%);
+            z-index: 3;
+        }
+
+        .service-stack-card:nth-child(4) {
+            top: 24vh;
+            background: linear-gradient(135deg, #151515 0%, #050505 100%);
+            z-index: 4;
+        }
+
+        .service-stack-card:nth-child(5) {
+            top: 27vh;
+            background: linear-gradient(135deg, #080808 0%, #111 100%);
+            z-index: 5;
+        }
+
+        .service-stack-card:nth-child(6) {
+            top: 30vh;
+            background: linear-gradient(135deg, #111 0%, #0a0a0a 100%);
+            z-index: 6;
+        }
+
+
+        .row-title {
+            font-size: clamp(2rem, 3.5vw, 3.5rem);
+            font-weight: 600;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .row-desc {
+            font-size: clamp(1.1rem, 1.4vw, 1.4rem);
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 300;
+            max-width: 800px;
+        }
+
+        @media (max-width: 768px) {
+            .service-stack-card {
+                padding: 2.5rem;
+                top: 10vh !important;
+                /* Stack them tighter on mobile */
+            }
+        }
+
+        /* =========================================================================
+           CARDS SECTION (Stats Scroll)
+           ========================================================================= */
+        .stats-scroll-section {
+            height: 200vh;
+            position: relative;
+            background-color: #050505;
+            font-family: 'Outfit', sans-serif;
+            z-index: 2;
+        }
+
+        .sticky-container {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2vw;
+            width: 95vw;
+            max-width: 1800px;
+        }
+
+        .stat-card {
+            background-color: #0a0a0a;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            padding: 5cqw;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            aspect-ratio: 1 / 1;
+            container-type: inline-size;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(50, 50, 50, 0.626), inset 0 0 30px rgba(52, 46, 46, 0.66);
+        }
+
+        .top-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1cqw;
+            will-change: transform;
+            transform: translateY(25cqw);
+        }
+
+        .bottom-section {
+            display: block;
+            width: 100%;
+        }
+
+        .tag-mask,
+        .desc-mask {
+            overflow: hidden;
+            display: block;
+            width: 100%;
+            padding-bottom: 0.5cqw;
+        }
+
+        .stat-number {
+            font-size: 40cqw;
+            font-weight: 525;
+            margin: 0;
+            line-height: 0.85;
+            letter-spacing: -1.5cqw;
+        }
+
+        .stat-tag {
+            font-size: 9.5cqw;
+            line-height: 1.1;
+            font-weight: 500;
+            margin: 0;
+            text-transform: uppercase;
+            color: #dcdcdc;
+            transform-origin: left top;
+            transform: translateY(100%);
+            will-change: transform;
+        }
+
+        .stat-desc {
+            font-size: 4.5cqw;
+            line-height: 1.45;
+            color: rgba(255, 255, 255, 0.55);
+            margin: 0;
+            font-weight: 300;
+            transform: translateY(100%);
+            will-change: transform;
+        }
+
+        @media (max-width: 768px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: 4vw;
+            }
+
+            .stats-scroll-section {
+                height: 300vh;
+                /* More scroll space for stacked cards */
+            }
+
+            /* Adjustments for vertically stacked container sizing logic if needed */
+        }
+
+        /* =========================================================================
+           AUTHENTICITY SECTION (Animation)
+           ========================================================================= */
+        .authenticity-section {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            width: 100vw;
+            background-color: var(--bg-color);
+            z-index: 2;
+            position: relative;
+        }
+
+        .top-area {
+            flex: 7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 8vw 5vw;
+            position: relative;
+            min-height: 60vh;
+        }
+
+        .animation-container {
+            text-align: center;
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .animated-headline {
+            font-size: clamp(8rem, 4.5vw, 4.5rem);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            min-height: 1.2em;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 0.9em;
+            background-color: var(--text-primary);
+            vertical-align: text-bottom;
+            margin-left: 4px;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .divider-line {
+            width: 0;
+            height: 1px;
+            background-color: var(--border-color);
+            margin: 0 auto;
+            transition: width 1s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+
+        .divider-line.active {
+            width: 120px;
+        }
+
+        .supporting-message {
+            max-width: 1000px;
+            text-align: center;
+            font-size: clamp(2rem, 1.2vw, 1.25rem);
+            line-height: 1.6;
+            color: var(--text-secondary);
+            font-weight: 300;
+            opacity: 0;
+            /* Wait for reveal */
+            transform: translateY(20px);
+            transition: var(--transition-smooth);
+            margin-top: 2rem;
+        }
+
+        .supporting-message.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .bottom-area {
+            flex: 3;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 3rem 0;
+            min-height: 30vh;
+            background: radial-gradient(ellipse at top, rgba(255, 255, 255, 0.02) 0%, transparent 70%);
+        }
+
+        .carousel-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: #555555;
+            margin-bottom: 3rem;
+            font-weight: 500;
+        }
+
+        .carousel-wrapper {
+            width: 100%;
+            max-width: 1400px;
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+            mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+            padding: 1rem 0;
+        }
+
+        .carousel-track {
+            display: flex;
+            align-items: center;
+            width: max-content;
+            animation: scroll-left 40s linear infinite;
+        }
+
+        .carousel-track:hover {
+            animation-play-state: paused;
+        }
+
+        .logo-item {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #ffffff;
+            opacity: 0.35;
+            margin: 0 4rem;
+            transition: opacity 0.4s ease;
+            cursor: default;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-item:hover {
+            opacity: 1;
+        }
+
+        .logo-elsevier {
+            font-family: "Times New Roman", serif;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .logo-ieee {
+            font-family: Arial, sans-serif;
+            font-weight: 800;
+            letter-spacing: -0.05em;
+        }
+
+        .logo-springer {
+            font-family: Georgia, serif;
+            font-weight: 400;
+        }
+
+        .logo-arxiv {
+            font-family: "Courier New", monospace;
+            font-weight: 700;
+        }
+
+        .logo-emerald {
+            font-family: 'Inter', sans-serif;
+            font-weight: 300;
+            letter-spacing: 0.1em;
+            text-transform: lowercase;
+        }
+
+        .logo-researchgate {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .logo-wiley {
+            font-family: Georgia, serif;
+            font-style: italic;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .logo-taylor {
+            font-family: "Times New Roman", serif;
+            font-weight: 400;
+        }
+
+        @keyframes scroll-left {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .logo-item {
+                margin: 0 2rem;
+                font-size: 1.25rem;
+            }
+
+            .carousel-wrapper {
+                -webkit-mask-image: linear-gradient(to right, transparent, black 25%, black 75%, transparent);
+            }
+        }
+
+        /* =========================================================================
+           CONTACT SECTION
+           ========================================================================= */
+        .contact-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 8vw 5vw;
+            max-width: 1600px;
+            margin: 0 auto;
+            background-color: #050505;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 4vw;
+        }
+
+        .get-in-touch-label {
+            font-size: 0.9rem;
+            border-bottom: 1px solid var(--text-primary);
+            padding-bottom: 2px;
+            color: var(--text-primary);
+        }
+
+        .massive-headline-contact {
+            font-size: clamp(3rem, 9vw, 9rem);
+            font-weight: 500;
+            line-height: 0.95;
+            letter-spacing: -0.04em;
+            text-transform: uppercase;
+            margin-bottom: 8vw;
+            max-width: 100%;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 6vw;
+            align-items: start;
+        }
+
+        .contact-info {
+            font-size: clamp(2rem, 1.2vw, 1.25rem);
+            color: var(--text-primary);
+            max-width: 500px;
+        }
+
+        .contact-info p {
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        .contact-info p.muted {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+        }
+
+        .form-wrapper {
+            position: relative;
+            min-height: 400px;
+        }
+
+        .form-container {
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .form-container.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(20px);
+            position: absolute;
+            width: 100%;
+            visibility: hidden;
+        }
+
+        .input-group {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .input-group input:first-child {
+            border-right: 1px solid var(--border-color);
+        }
+
+        .form-container input,
+        .form-container textarea {
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 1.5rem;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 1rem;
+            outline: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .full-width-input {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .form-container textarea {
+            min-height: 180px;
+            resize: vertical;
+        }
+
+        .form-container input::placeholder,
+        .form-container textarea::placeholder {
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        .form-container input:focus,
+        .form-container textarea:focus {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .submit-area {
+            display: flex;
+            justify-content: flex-start;
+            padding-top: 2rem;
+        }
+
+        button.submit-btn {
+            background: transparent;
+            color: var(--text-primary);
+            border: none;
+            border-bottom: 1px solid var(--text-primary);
+            font-size: 1rem;
+            font-family: inherit;
+            padding: 0 0 4px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button.submit-btn:hover {
+            color: var(--text-secondary);
+            border-color: var(--text-secondary);
+        }
+
+        .success-state {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .success-state.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .success-state h2 {
+            font-size: clamp(2rem, 3vw, 3rem);
+            font-weight: 500;
+            margin-bottom: 2rem;
+            letter-spacing: -0.02em;
+        }
+
+        .success-state p {
+            font-size: clamp(1.1rem, 1.5vw, 1.5rem);
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+            color: #dcdcdc;
+        }
+
+        .success-state p.muted {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 900px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+
+            .input-group {
+                flex-direction: column;
+            }
+
+            .input-group input:first-child {
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+        }
+
+        /* =========================================================================
+           FOOTER SECTION
+           ========================================================================= */
+        .delta-footer {
+            position: relative;
+            background-color: #030303;
+            min-height: 50vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            overflow: hidden;
+            padding: 5rem 5vw 2rem 5vw;
+            z-index: 2;
+        }
+
+        .delta-footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+        }
+
+        .footer-ambient-glow {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50vw;
+            height: 50vh;
+            background: radial-gradient(circle at bottom right, rgba(0, 85, 255, 0.03) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .footer-container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between;
+        }
+
+        .footer-main {
+            display: grid;
+            grid-template-columns: 4fr 6fr;
+            gap: 6rem;
+            align-items: start;
+        }
+
+        .brand-column {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            max-width: 480px;
+        }
+
+        .footer-logo-svg {
+            width: 200px;
+            height: 200px;
+            margin-bottom: 0.5rem;
+            display: block;
+            overflow: visible;
+            margin-left: 22px;
+        }
+
+        .triangle-path-footer {
+            fill: none;
+            stroke: #ffffff;
+            stroke-width: 7;
+            stroke-linejoin: miter;
+            stroke-miterlimit: 10;
+        }
+
+        .footer-unified-title {
+            display: flex;
+            flex-direction: column;
+            white-space: nowrap;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .footer-unified-title .delta-text {
+            font-size: clamp(4rem, 4vw, 4.5rem);
+            font-weight: 800;
+            letter-spacing: 0.2em;
+            line-height: 1;
+        }
+
+        .footer-unified-title .research-text {
+            font-size: clamp(1.3rem, 1.2vw, 1.1rem);
+            font-weight: 600;
+            letter-spacing: 0.21em;
+            margin-top: 8px;
+        }
+
+        .brand-desc {
+            color: #cdcdcf;
+            font-size: 1rem;
+            line-height: 1.7;
+            font-weight: 300;
+            max-width: 90%;
+        }
+
+        .links-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            padding-top: 1rem;
+        }
+
+        .link-group h3 {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: #cdcdcd;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .footer-nav {
+            list-style: none;
+        }
+
+        .footer-nav li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-nav a {
+            color: #c7c7cc;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 400;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .footer-nav a:hover {
+            color: #ffffff;
+            transform: translateX(4px);
+        }
+
+        .footer-contact-info a {
+            display: block;
+            color: #b2b2b7;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-contact-info a:hover {
+            color: #ffffff;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: #88888b;
+            font-weight: 400;
+        }
+
+        .trust-badge svg {
+            width: 16px;
+            height: 16px;
+            stroke: #ffffff;
+            opacity: 0.7;
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: #666666;
+            font-weight: 400;
+        }
+
+        @media (max-width: 992px) {
+            .footer-main {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+
+            .delta-footer {
+                min-height: auto;
+            }
+
+            .brand-column {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .links-column {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- GLOBAL NAVBAR -->
+    <nav class="global-navbar" id="global-navbar">
+        <a href="#home" class="nav-brand">
+            <svg viewBox="0 0 100 100">
+                <clipPath id="nav-clip">
+                    <path d="M -20 -20 L 120 -20 L 120 120 L -20 120 Z M -10 63 L -10 75 L 40 75 L 40 63 Z"
+                        clip-rule="evenodd" />
+                </clipPath>
+                <path class="triangle-path" d="M 20.4 70 L 50 15 L 85 80 L 15 80 Z" clip-path="url(#nav-clip)" />
+            </svg>
+            DELTA
+        </a>
+        <a href="#contact" class="nav-cta">Get in Touch</a>
+    </nav>
+
+    <!-- SECTION: HERO & LOADING -->
+    <div id="home" class="hero-section">
+        <div class="scroll-track" id="scroll-track">
+            <div class="brand-container" id="brand-container">
+
+                <div class="logo-wrapper">
+                    <div class="loader-container">
+                        <div class="svg-wrap" id="logo-svg-wrap">
+                            <div class="corner tl"></div>
+                            <div class="corner tr"></div>
+                            <div class="corner bl"></div>
+                            <div class="corner br"></div>
+
+                            <svg viewBox="0 0 100 100" id="loader-svg">
+                                <defs>
+                                    <clipPath id="gap-clip">
+                                        <path
+                                            d="M -20 -20 L 120 -20 L 120 120 L -20 120 Z M -10 63 L -10 75 L 40 75 L 40 63 Z"
+                                            clip-rule="evenodd" />
+                                    </clipPath>
+                                </defs>
+                                <path id="triangle" class="triangle-path" d="M 20.4 70 L 50 15 L 85 80 L 15 80 Z"
+                                    clip-path="url(#gap-clip)" />
+                            </svg>
+                        </div>
+                        <div class="percentage" id="percentage-text">0%</div>
+                        <div class="status-line" id="status-line">initialising</div>
+                    </div>
+
+                    <div class="left-title-wrapper unified-title" id="left-brand-text">
+                        <span class="delta">DELTA</span>
+                        <span class="research">RESEARCH WORKS</span>
+                    </div>
+                </div>
+
+                <div class="text-wrapper" id="text-wrapper">
+                    <div class="right-title-wrapper unified-title" id="right-brand-large">
+                        <span class="delta">DELTA</span>
+                        <span class="research">RESEARCH WORKS</span>
+                    </div>
+
+                    <div class="scroll-content" id="right-scroll-content">
+                        <h1>Your Research, Elevated to <em>Excellence</em>.</h1>
+                        <p class="subheading">"End-to-end research support for scholars and institutions-from the first
+                            outline to final submission. No templates. No shortcuts. Expert guidance, rigorous
+                            methodology, and outcomes built to withstand scrutiny."</p>
+
+                        <div class="carousel-container">
+                            <div class="carousel-window">
+                                <div class="carousel-track_hero">
+                                    <span>- Academic Credibility</span>
+                                    <span>- Research Expertise</span>
+                                    <span>- Tailored Solutions</span>
+                                    <span>- Academic Credibility</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION: SERVICES -->
+    <section id="services" class="services-section">
+        <header class="section-header">
+            <h2 class="massive-heading">Services That Power Real Research At Reasonable Prices.</h2>
+            <p class="sub-heading">From academic projects to publications and patents, our experts support every
+                stage of your research journey with precision, confidentiality, and academic integrity.</p>
+        </header>
+
+        <div id="cards-container">
+            <div class="service-stack-card">
+                <h3 class="row-title">Academic Project Development</h3>
+                <p class="row-desc">Comprehensive support for Bachelors, Masters, and PhD candidates. We help you build
+                    rigorous academic <strong>Mini/Major projects</strong> from ideation, methodology
+                    design, to final submission.
+                </p>
+            </div>
+            <div class="service-stack-card">
+                <h3 class="row-title">Research Paper Writing</h3>
+                <p class="row-desc">Professional assistance in drafting high-quality research papers with strong
+                    methodology, proper citations, and publication-ready formatting tailored to your target audience.
+                </p>
+            </div>
+            <div class="service-stack-card">
+                <h3 class="row-title">Journal Submission Assistance</h3>
+                <p class="row-desc">End-to-end support for selecting appropriate journals, formatting manuscripts
+                    strictly to guidelines, and managing the peer-review cycle and reviewer responses.</p>
+            </div>
+            <div class="service-stack-card">
+                <h3 class="row-title">Thesis Writing Support</h3>
+                <p class="row-desc">Comprehensive support in structuring, writing, and refining deep-dive thesis
+                    documents to meet the rigorous standards of premier academic programs globally.</p>
+            </div>
+            <div class="service-stack-card">
+                <h3 class="row-title">Patent Application Drafting</h3>
+                <p class="row-desc">Expert drafting of technical documents, background art, and precise claims to
+                    support successful patent filing and robust intellectual property protection.</p>
+            </div>
+            <div class="service-stack-card">
+                <h3 class="row-title">Research Consulting</h3>
+                <p class="row-desc">Strategic, one-on-one guidance from experienced researchers to help refine your
+                    research direction, data collection methodology, and overall publication strategy.</p>
+            </div>
+        </div>
+
+        <div class="deliverables-container"
+            style="margin-top: 5rem; padding-top: 3rem; border-top: 1px solid rgba(255,255,255,0.1);">
+            <h2 class="massive-heading"
+                style="font-size: clamp(2.5rem, 4vw, 3.5rem); margin-bottom: 2rem; text-align: left; text-transform: none;">
+                Deliverables within 24 Hours</h2>
+            <ul style="list-style: none; font-size: 1.5rem; line-height: 1.8; color: #cdcdcf;">
+                <li style="margin-bottom: 1rem; display: flex; align-items: flex-start; gap: 10px;">
+                    <span style="color: #fff; margin-top: 5px;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </span>
+                    <div><strong style="color: #fff; font-weight: 600;">Full Thesis</strong> – formatted, proofread,
+                        chapter-wise</div>
+                </li>
+                <li style="margin-bottom: 1rem; display: flex; align-items: flex-start; gap: 10px;">
+                    <span style="color: #fff; margin-top: 5px;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </span>
+                    <div><strong style="color: #fff; font-weight: 600;">Turnitin Report</strong> – plagiarism below
+                        acceptable threshold</div>
+                </li>
+                <li style="margin-bottom: 1rem; display: flex; align-items: flex-start; gap: 10px;">
+                    <span style="color: #fff; margin-top: 5px;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </span>
+                    <div><strong style="color: #fff; font-weight: 600;">Data & Code</strong> – datasets, scripts,
+                        analysis outputs</div>
+                </li>
+                <li style="margin-bottom: 1rem; display: flex; align-items: flex-start; gap: 10px;">
+                    <span style="color: #fff; margin-top: 5px;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </span>
+                    <div><strong style="color: #fff; font-weight: 600;">Figures & Tables</strong> – editable,
+                        publication-quality</div>
+                </li>
+                <li style="margin-bottom: 1rem; display: flex; align-items: flex-start; gap: 10px;">
+                    <span style="color: #fff; margin-top: 5px;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </span>
+                    <div><strong style="color: #fff; font-weight: 600;">Defense PPT</strong> – viva-ready presentation
+                    </div>
+                </li>
+                <li style="margin-bottom: 1rem; display: flex; align-items: flex-start; gap: 10px;">
+                    <span style="color: #fff; margin-top: 5px;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </span>
+                    <div><strong style="color: #fff; font-weight: 600;">Explanation Call</strong> – walkthrough +
+                        anticipated Q&A</div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- SECTION: CARDS (Stats Scroll) -->
+    <section class="stats-scroll-section" id="stats-section">
+        <div class="sticky-container">
+            <div class="cards-grid">
+                <div class="stat-card">
+                    <div class="top-section">
+                        <h2 class="stat-number">≤ 8%</h2>
+                        <h3 class="stat-tag">PLAGIARISM<br>GUARANTEE</h3>
+                    </div>
+                    <div class="bottom-section">
+                        <div class="desc-mask">
+                            <p class="stat-desc">We safeguard your academic integrity. Every document is thoroughly
+                                researched and delivered with a verified Turnitin report showing a
+                                <ins><strong><em>similarity index of ≤ 8%.</em></strong></ins>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="top-section">
+                        <h2 class="stat-number">0%</h2>
+                        <h3 class="stat-tag">AI-GENERATED<br>CONTENT</h3>
+                    </div>
+                    <div class="bottom-section">
+                        <div class="desc-mask">
+                            <p class="stat-desc">True research demands human expertise and critical thinking. Every
+                                document we deliver is <ins><strong><em>100% human-written</em></strong></ins>, ensuring
+                                ethical academic standards and genuine scholarly credibility.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: AUTHENTICITY ANIMATION -->
+    <section class="authenticity-section">
+        <div class="top-area">
+            <div class="animation-container">
+                <h2 class="animated-headline">
+                    <span id="typewriter-text"></span><span class="cursor" id="cursor"></span>
+                </h2>
+                <div class="divider-line" id="divider"></div>
+            </div>
+            <p class="supporting-message" id="support-message">
+                True research demands human intellect, critical thinking, and domain expertise. Our work is crafted
+                entirely by experienced researchers, ensuring every document reflects genuine academic rigor and ethical
+                research standards.
+            </p>
+        </div>
+        <div class="bottom-area">
+            <p class="carousel-label">Adhering to standards recognized by</p>
+            <div class="carousel-wrapper">
+                <div class="carousel-track">
+                    <div class="logo-item logo-elsevier">ELSEVIER</div>
+                    <div class="logo-item logo-ieee">IEEE</div>
+                    <div class="logo-item logo-springer">Springer Nature</div>
+                    <div class="logo-item logo-arxiv">arXiv / SSRN</div>
+                    <div class="logo-item logo-emerald">emerald</div>
+                    <div class="logo-item logo-researchgate">ResearchGate</div>
+                    <div class="logo-item logo-wiley">WILEY</div>
+                    <div class="logo-item logo-taylor">Taylor & Francis</div>
+
+                    <div class="logo-item logo-elsevier">ELSEVIER</div>
+                    <div class="logo-item logo-ieee">IEEE</div>
+                    <div class="logo-item logo-springer">Springer Nature</div>
+                    <div class="logo-item logo-arxiv">arXiv / SSRN</div>
+                    <div class="logo-item logo-emerald">emerald</div>
+                    <div class="logo-item logo-researchgate">ResearchGate</div>
+                    <div class="logo-item logo-wiley">WILEY</div>
+                    <div class="logo-item logo-taylor">Taylor & Francis</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: CONTACT -->
+    <section id="contact" class="contact-section">
+
+        <h1 class="massive-headline-contact">
+            Let's Discuss<br>
+            Your Research<br>
+            Project.
+        </h1>
+        <p
+            style="font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 300; color: #dcdcdc; margin-top: -5vw; margin-bottom: 6vw;">
+            We respond to all form submissions within 30 minutes.</p>
+        <div class="content-grid">
+            <div class="contact-info">
+                <p>The future belongs to research that withstands scrutiny. We provide end-to-end support for scholars
+                    and institutions - from the first outline to final submission.</p>
+                <p class="muted">Every project is handled with strict confidentiality, precision, and adherence to
+                    ethical academic standards.</p>
+            </div>
+            <div class="form-wrapper">
+                <form id="contactForm" class="form-container" action="https://formsubmit.co/admin@deltaresearchworks.in"
+                    method="POST">
+                    <!-- FormSubmit Configuration -->
+                    <input type="hidden" name="_subject" value="New inquiry from Delta Research Works Website!">
+                    <input type="hidden" name="_captcha" value="false">
+                    <!-- <input type="hidden" name="_next" value="https://yourwebsite.com/thanks.html"> -->
+
+                    <div class="input-group">
+                        <input type="text" id="name" name="name" placeholder="Name" required>
+                        <input type="email" id="email" name="email" placeholder="Email" required>
+                    </div>
+                    <div class="full-width-input">
+                        <input type="tel" id="phone" name="phone" placeholder="Phone Number" required>
+                    </div>
+                    <div class="full-width-input">
+                        <input type="text" id="topic" name="topic" placeholder="Research Area / Topic" required>
+                    </div>
+                    <textarea id="message" name="message"
+                        placeholder="Tell us about your research, the problems you're solving, and where you're stuck."
+                        required></textarea>
+                </form>
+                <div class="submit-area" id="submitArea">
+                    <button type="submit" form="contactForm" class="submit-btn">Submit</button>
+                </div>
+                <div id="successState" class="success-state">
+                    <h2>Sending...</h2>
+                    <p>Redirecting to completion.</p>
+                    <p class="muted">All consultations and submitted materials are bound by strict non-disclosure
+                        agreements.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: FOOTER -->
+    <footer class="delta-footer">
+        <div class="footer-ambient-glow"></div>
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="brand-column">
+                    <svg viewBox="0 0 100 100" class="footer-logo-svg" aria-label="Delta Triangle Logo">
+                        <defs>
+                            <clipPath id="gap-clip-footer">
+                                <path d="M -20 -20 L 120 -20 L 120 120 L -20 120 Z M -10 63 L -10 75 L 40 75 L 40 63 Z"
+                                    clip-rule="evenodd" />
+                            </clipPath>
+                        </defs>
+                        <path class="triangle-path-footer" d="M 20.4 70 L 50 15 L 85 80 L 15 80 Z"
+                            clip-path="url(#gap-clip-footer)" />
+                    </svg>
+                    <div class="footer-unified-title">
+                        <span class="delta-text">DELTA</span>
+                        <span class="research-text">RESEARCH WORKS</span>
+                    </div>
+                    <p class="brand-desc">End-to-end research support for scholars and institutions. We elevate ideas
+                        into rigorous, publication-ready reality with zero compromises.</p>
+                </div>
+                <div class="links-column">
+                    <div class="link-group">
+                        <h3>Quick Links</h3>
+                        <ul class="footer-nav">
+                            <li><a href="#services">Services</a></li>
+                            <!-- We don't have an about/methodology page yet, linking to contact for now -->
+                            <li><a href="#contact">About Us / Contact</a></li>
+                            <li><a href="#home">Home</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-group">
+                        <h3>Contact Us</h3>
+                        <div class="footer-contact-info">
+                            <a href="mailto:admin@deltaresearchworks.in">admin@deltaresearchworks.in</a>
+                            <!-- Placeholder phone, update as needed -->
+                            <a href="tel:+919014876915">+91 9014876915 </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="trust-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        <path d="M9 12l2 2 4-4"></path>
+                    </svg>
+                    Committed to 100% human-written, ethical, and original academic scholarship.
+                </div>
+                <div class="copyright">
+                    &copy; 2026 Delta Research Works. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- =========================================================================
+         JAVASCRIPT LOGIC
+         ========================================================================= -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            // --- 0. GLOBAL NAVBAR LOGIC ---
+            const navbar = document.getElementById("global-navbar");
+
+            // --- 1. HERO & LOADING LOGIC ---
+            const path = document.getElementById("triangle");
+            const text = document.getElementById("percentage-text");
+            const statusLine = document.getElementById("status-line");
+            const brandContainer = document.getElementById("brand-container");
+            const corners = document.querySelectorAll(".corner");
+
+            const scrollTrack = document.getElementById("scroll-track");
+            const rightBrandLarge = document.getElementById("right-brand-large");
+            const leftBrandText = document.getElementById("left-brand-text");
+            const rightScrollContent = document.getElementById("right-scroll-content");
+            const logoSvgWrap = document.getElementById("logo-svg-wrap");
+
+            const length = path.getTotalLength();
+            path.style.strokeDasharray = length;
+            path.style.strokeDashoffset = length;
+
+            let progress = 0;
+            let lastTime = performance.now();
+            const loadingDuration = 3500;
+
+            const statuses = [
+                [0, 'initialising'], [15, 'loading assets'], [35, 'compiling'],
+                [55, 'processing'], [75, 'finalising'], [92, 'almost ready'], [100, 'complete']
+            ];
+
+            function animateLoading(time) {
+                const deltaTime = time - lastTime;
+                lastTime = time;
+
+                progress += (deltaTime / loadingDuration) * 100;
+                if (progress >= 100) progress = 100;
+
+                text.textContent = Math.floor(progress) + "%";
+
+                let label = 'initialising';
+                for (const [threshold, statusText] of statuses) {
+                    if (progress >= threshold) label = statusText;
+                }
+                statusLine.textContent = label;
+
+                path.style.strokeDashoffset = length - (length * (progress / 100));
+
+                if (progress < 100) {
+                    requestAnimationFrame(animateLoading);
+                } else {
+                    setTimeout(() => {
+                        text.classList.add("hide");
+                        statusLine.classList.add("hide");
+                        corners.forEach(c => c.classList.add("hide"));
+
+                        brandContainer.classList.add("loaded");
+
+                        setTimeout(() => {
+                            document.body.style.overflowY = "auto";
+                            // Show Navbar
+                            navbar.classList.add("visible");
+
+                            setTimeout(() => {
+                                rightBrandLarge.style.transition = 'none';
+                                requestAnimationFrame(renderHeroScroll);
+                            }, 1000);
+                        }, 1200);
+
+                    }, 400);
+                }
+            }
+
+            // Start animation
+            setTimeout(() => requestAnimationFrame(animateLoading), 300);
+
+            // --- HERO SCROLL LOGIC ---
+            let heroCurrentScroll = 0;
+            let heroTargetScroll = 0;
+
+            // Only track scroll progress within the Hero section
+            window.addEventListener('scroll', () => {
+                const maxScroll = scrollTrack.offsetHeight - window.innerHeight;
+                if (window.scrollY <= maxScroll * 1.5) { // Optimization
+                    let p = window.scrollY / maxScroll;
+                    heroTargetScroll = Math.max(0, Math.min(1, p));
+                }
+            });
+
+            function mapRange(value, inMin, inMax, outMin, outMax) {
+                if (value <= inMin) return outMin;
+                if (value >= inMax) return outMax;
+                return ((value - inMin) * (outMax - outMin)) / (inMax - inMin) + outMin;
+            }
+
+            function renderHeroScroll() {
+                heroCurrentScroll += (heroTargetScroll - heroCurrentScroll) * 0.08;
+
+                const rightLargeY = mapRange(heroCurrentScroll, 0.0, 0.25, 0, -120);
+                const rightClipTop = mapRange(heroCurrentScroll, 0.0, 0.25, 0, 100);
+                const logoY = mapRange(heroCurrentScroll, 0.0, 0.45, 0, -80);
+                const leftTextY = mapRange(heroCurrentScroll, 0.15, 0.40, 120, 0);
+                const leftClipBottom = mapRange(heroCurrentScroll, 0.15, 0.40, 100, 0);
+                const rightContentY = mapRange(heroCurrentScroll, 0.35, 0.65, 60, 0);
+                const rightContentClipBottom = mapRange(heroCurrentScroll, 0.35, 0.65, 100, 0);
+
+                rightBrandLarge.style.transform = `translateY(${rightLargeY}px)`;
+                rightBrandLarge.style.clipPath = `inset(${rightClipTop}% 0 0 0)`;
+                logoSvgWrap.style.transform = `translateY(${logoY}px)`;
+                leftBrandText.style.transform = `translateY(${leftTextY}px)`;
+                leftBrandText.style.clipPath = `inset(0 0 ${leftClipBottom}% 0)`;
+                rightScrollContent.style.transform = `translateY(${rightContentY}px)`;
+                rightScrollContent.style.clipPath = `inset(0 0 ${rightContentClipBottom}% 0)`;
+
+                rightScrollContent.style.pointerEvents = heroCurrentScroll > 0.45 ? 'auto' : 'none';
+
+                requestAnimationFrame(renderHeroScroll);
+            }
+
+
+            // --- 2. SERVICES STACKING CARDS LOGIC ---
+            // Calculate a slight scale down effect for cards behind top cards during scrolling
+            const stackCards = document.querySelectorAll('.service-stack-card');
+
+            window.addEventListener('scroll', () => {
+                stackCards.forEach((card, index) => {
+                    const rect = card.getBoundingClientRect();
+                    // If the card hits its sticky top limit, we calculate how far past it we scrolled
+                    const stickyTop = parseInt(window.getComputedStyle(card).top);
+
+                    if (rect.top <= stickyTop) {
+                        // Card is sticky, let's look at the next card to see if it's pushing up
+                        if (index < stackCards.length - 1) {
+                            const nextCard = stackCards[index + 1];
+                            const nextRect = nextCard.getBoundingClientRect();
+                            const nextStickyTop = parseInt(window.getComputedStyle(nextCard).top);
+
+                            // If the next card is scrolling up and covering this card
+                            if (nextRect.top < window.innerHeight) {
+                                // Calculate scale based on distance of next card
+                                const distanceToNext = nextRect.top - rect.bottom;
+                                // Simple mapping to scale down slightly
+                                let scale = 1;
+                                let opacity = 1;
+
+                                // The closer the next card gets to its sticky position, the more we shrink the current one
+                                if (nextRect.top <= nextStickyTop + 300) {
+                                    let progress = 1 - ((nextRect.top - nextStickyTop) / 300);
+                                    progress = Math.max(0, Math.min(1, progress));
+                                    scale = 1 - (progress * 0.05); // Shrink by 5%
+                                    opacity = 1 - (progress * 0.4); // Fade by 40%
+                                }
+
+                                card.style.transform = `scale(${scale})`;
+                                card.style.opacity = opacity;
+                            } else {
+                                card.style.transform = `scale(1)`;
+                                card.style.opacity = 1;
+                            }
+                        }
+                    } else {
+                        // Reset if we scrolled back up
+                        card.style.transform = `scale(1)`;
+                        card.style.opacity = 1;
+                    }
+                });
+            });
+
+
+            // --- 3. CARDS STATS SCROLL LOGIC ---
+            const statsSection = document.getElementById('stats-section');
+            const topSections = document.querySelectorAll('.stat-card .top-section');
+            const tags = document.querySelectorAll('.stat-card .stat-tag');
+            const descs = document.querySelectorAll('.stat-card .stat-desc');
+
+            let cardsCurrentProgress = 0;
+            let cardsTargetProgress = 0;
+
+            window.addEventListener('scroll', () => {
+                const rect = statsSection.getBoundingClientRect();
+                const totalScrollable = rect.height - window.innerHeight;
+                // Only calculate if in view
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    let p = -rect.top / totalScrollable;
+                    cardsTargetProgress = Math.max(0, Math.min(1, p));
+                }
+            });
+
+            function renderCardsScroll() {
+                cardsCurrentProgress += (cardsTargetProgress - cardsCurrentProgress) * 0.08;
+
+                const startY = 25;
+                const midY = 16;
+                const endY = 0;
+                let topY, tagY, descY;
+
+                if (cardsCurrentProgress < 0.4) {
+                    tagY = mapRange(cardsCurrentProgress, 0.0, 0.35, 100, 0);
+                    topY = mapRange(cardsCurrentProgress, 0.0, 0.35, startY, midY);
+                    descY = 100;
+                } else if (cardsCurrentProgress < 0.5) {
+                    tagY = 0;
+                    topY = midY;
+                    descY = 100;
+                } else {
+                    tagY = 0;
+                    topY = mapRange(cardsCurrentProgress, 0.5, 0.85, midY, endY);
+                    descY = mapRange(cardsCurrentProgress, 0.5, 0.85, 100, 0);
+                }
+
+                topSections.forEach(el => el.style.transform = `translateY(${topY}cqw)`);
+                tags.forEach(tag => tag.style.transform = `translateY(${tagY}%)`);
+                descs.forEach(desc => desc.style.transform = `translateY(${descY}%)`);
+
+                requestAnimationFrame(renderCardsScroll);
+            }
+            renderCardsScroll();
+
+
+            // --- 4. AUTHENTICITY ANIMATION LOGIC ---
+            const textElement = document.getElementById('typewriter-text');
+            const divider = document.getElementById('divider');
+            const message = document.getElementById('support-message');
+
+            const finalText = "0% AI Content - 100% Human Research";
+
+            let i = 0;
+            let isDeleting = false;
+            let isTypingFinal = false;
+            let isDeletingFinal = false;
+            let currentInitialText = "";
+
+            const typeSpeed = 70;
+            const deleteSpeed = 40;
+            const pauseBeforeDelete = 1500;
+            const pauseBeforeFinal = 500;
+            const pauseAfterIteration = 5000;
+
+            // Intersection observer to only run typing animation when in view
+            const authSection = document.querySelector('.authenticity-section');
+            let typingStarted = false;
+
+            function typeWriter() {
+                if (!isTypingFinal && !isDeleting && !isDeletingFinal) {
+                    if (i === 0) {
+                        const randomPercentage = Math.floor(Math.random() * (95 - 60 + 1)) + 60;
+                        currentInitialText = `${randomPercentage}% AI Content Detected`;
+                    }
+                    textElement.textContent = currentInitialText.substring(0, i);
+                    i++;
+                    if (i > currentInitialText.length) {
+                        isDeleting = true;
+                        setTimeout(typeWriter, pauseBeforeDelete);
+                        return;
+                    }
+                    setTimeout(typeWriter, typeSpeed);
+                }
+                else if (isDeleting && !isTypingFinal) {
+                    textElement.textContent = currentInitialText.substring(0, i);
+                    i--;
+                    if (i === 0) {
+                        isDeleting = false;
+                        isTypingFinal = true;
+                        setTimeout(typeWriter, pauseBeforeFinal);
+                        return;
+                    }
+                    setTimeout(typeWriter, deleteSpeed);
+                }
+                else if (isTypingFinal && !isDeletingFinal) {
+                    textElement.textContent = finalText.substring(0, i);
+                    i++;
+                    if (i > finalText.length) {
+                        divider.classList.add('active');
+                        message.classList.add('active');
+                        isDeletingFinal = true;
+                        setTimeout(typeWriter, pauseAfterIteration);
+                        return;
+                    }
+                    let currentSpeed = (i > 15) ? typeSpeed + 20 : typeSpeed;
+                    setTimeout(typeWriter, currentSpeed);
+                }
+                else if (isDeletingFinal) {
+                    textElement.textContent = finalText.substring(0, i);
+                    i--;
+                    if (i === 0) {
+                        isDeletingFinal = false;
+                        isTypingFinal = false;
+                        isDeleting = false;
+                        divider.classList.remove('active');
+                        message.classList.remove('active');
+                        setTimeout(typeWriter, pauseBeforeFinal);
+                        return;
+                    }
+                    setTimeout(typeWriter, deleteSpeed - 10);
+                }
+            }
+
+            const authObserver = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting && !typingStarted) {
+                    typingStarted = true;
+                    setTimeout(typeWriter, 500);
+                }
+            }, { threshold: 0.5 });
+            authObserver.observe(authSection);
+
+
+            // --- 5. CONTACT FORM LOGIC ---
+            const form = document.getElementById('contactForm');
+            const submitArea = document.getElementById('submitArea');
+            const successState = document.getElementById('successState');
+
+            // We let FormSubmit handle the actual POST, but we can intercept it to show the UI state
+            // If we use Ajax for FormSubmit:
+            form.addEventListener('submit', (e) => {
+                // e.preventDefault(); // If we do Ajax. For now we will just let it redirect nicely.
+                // But we can show "Sending..." state
+                setTimeout(() => {
+                    form.classList.add('hidden');
+                    submitArea.style.opacity = '0';
+                    submitArea.style.visibility = 'hidden';
+                    submitArea.style.transition = 'all 0.3s ease';
+                    successState.classList.add('active');
+                }, 100);
+            });
+
+        });
+    </script>
+</body>
+
+</html>
